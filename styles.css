@@ -1,31 +1,231 @@
-@import url(https://fonts.googleapis.com/css?family=Bangers);
+/*
+ * Tema inspirado no shadcn/ui (paleta zinc).
+ * Componentes em CSS puro, compartilhados pelas páginas; o layout fica nas utilidades do Tailwind.
+ */
 
-body{
-  background:#fff;
-  font-family: 'Bangers', cursive;
-  font-size: 25px;
+:root {
+  --background: #fafafa;
+  --foreground: #09090b;
+  --card: #ffffff;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717a;
+  --accent: #f4f4f5;
+  --border: #e4e4e7;
+  --input: #e4e4e7;
+  --ring: #a1a1aa;
+  --primary: #18181b;
+  --primary-hover: #27272a;
+  --primary-foreground: #fafafa;
+  --destructive: #dc2626;
+  --radius: 0.625rem;
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.05);
 }
 
-.shadow-cstm {
-  border: 1px solid;
-  padding: 10px;
-  box-shadow: 5px 10px;
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-.box-cstm {
+.text-muted {
+  color: var(--muted-foreground);
+}
+
+/* Card */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) + 4px);
+  box-shadow: var(--shadow-xs);
+}
+
+.card-title {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.card-description {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+
+.separator {
+  height: 1px;
+  background: var(--border);
+}
+
+/* Botão */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 2.25rem;
+  padding: 0 1rem;
+  border: 1px solid transparent;
+  border-radius: calc(var(--radius) - 2px);
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.btn:focus-visible {
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px rgb(161 161 170 / 0.4);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.btn svg {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+.btn.btn-sm {
+  height: 2rem;
+  padding: 0 0.75rem;
+  gap: 0.375rem;
+}
+
+.btn.btn-icon {
+  width: 2.25rem;
+  padding: 0;
+}
+
+.btn.btn-primary {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  box-shadow: var(--shadow-xs);
+}
+
+.btn.btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+.btn.btn-outline {
+  background: var(--card);
+  border-color: var(--border);
+  box-shadow: var(--shadow-xs);
+}
+
+.btn.btn-outline:hover {
+  background: var(--accent);
+}
+
+.btn.btn-ghost {
+  background: transparent;
+}
+
+.btn.btn-ghost:hover {
+  background: var(--accent);
+}
+
+.btn.btn-destructive-outline {
+  background: var(--card);
+  border-color: var(--border);
+  color: var(--destructive);
+  box-shadow: var(--shadow-xs);
+}
+
+.btn.btn-destructive-outline:hover {
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+/* Campos */
+.label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.input,
+.select {
+  display: block;
   width: 100%;
-  height: 50px;
-  background:#fff;
-  border: solid black;
-  border-color: black;
+  height: 2.25rem;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--input);
+  border-radius: calc(var(--radius) - 2px);
+  background: var(--card);
+  color: var(--foreground);
+  font-size: 0.875rem;
+  box-shadow: var(--shadow-xs);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
 }
 
-.box-border-cstm {
-  border-width: 3px 3px 5px 5px;
-  border-radius:4% 95% 6% 95%/95% 4% 92% 5%;
-  transform: rotate(0deg);
+.input::placeholder {
+  color: #a1a1aa;
 }
 
+.input:focus-visible,
+.select:focus-visible {
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px rgb(161 161 170 / 0.35);
+}
+
+.input[type='file'] {
+  padding-top: 0.3rem;
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+
+.input[type='file']::file-selector-button {
+  margin-right: 0.75rem;
+  border: 0;
+  background: transparent;
+  color: var(--foreground);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* Campo com prefixo/sufixo (ex.: "R$", "h") */
+.input-affix {
+  position: relative;
+}
+
+.input-affix > span {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  pointer-events: none;
+}
+
+.input-affix > .prefix {
+  left: 0.75rem;
+}
+
+.input-affix > .suffix {
+  right: 0.75rem;
+}
+
+.input-affix > .prefix + .input {
+  padding-left: 2.25rem;
+}
+
+.input-affix > .input:has(+ .suffix) {
+  padding-right: 2rem;
+}
+
+/* Select nativo com chevron */
 select {
   -webkit-appearance: none;
   -moz-appearance: none;
@@ -33,5 +233,280 @@ select {
 }
 
 select::-ms-expand {
+  display: none;
+}
+
+.select {
+  padding-right: 2rem;
+  cursor: pointer;
+}
+
+.select:hover {
+  background: var(--accent);
+}
+
+.select-wrap {
+  position: relative;
+}
+
+.select-wrap > svg {
+  position: absolute;
+  top: 50%;
+  right: 0.625rem;
+  width: 1rem;
+  height: 1rem;
+  transform: translateY(-50%);
+  color: var(--muted-foreground);
+  pointer-events: none;
+}
+
+/* Grupo segmentado (toggle) */
+.segmented {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius);
+  background: var(--muted);
+}
+
+.segmented > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 1.875rem;
+  padding: 0 0.75rem;
+  border: 1px solid transparent;
+  border-radius: calc(var(--radius) - 3px);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, box-shadow 0.15s;
+}
+
+.segmented > button:hover {
+  color: var(--foreground);
+}
+
+.segmented > button[aria-pressed='true'] {
+  background: var(--card);
+  border-color: var(--border);
+  color: var(--foreground);
+  box-shadow: var(--shadow-xs);
+}
+
+.dot {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+}
+
+.dot-worked {
+  background: #10b981;
+}
+
+.dot-not-worked {
+  background: #ef4444;
+}
+
+.dot-holiday {
+  background: #3b82f6;
+}
+
+.dot-extra {
+  background: #8b5cf6;
+}
+
+/* Badge */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 4px);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1rem;
+  white-space: nowrap;
+}
+
+.badge-success {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #047857;
+}
+
+/* Área de resultado */
+.output {
+  min-height: 6rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--muted);
+  font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.output:empty::before {
+  content: attr(data-placeholder);
+  font-family: 'Geist', ui-sans-serif, system-ui, sans-serif;
+  color: var(--muted-foreground);
+}
+
+/* Dias do calendário */
+button.day {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  aspect-ratio: 1 / 1;
+  min-width: 0;
+  padding: 0.375rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 2px);
+  background: var(--card);
+  color: var(--foreground);
+  font-size: 0.875rem;
+  text-align: left;
+  cursor: pointer;
+  user-select: none;
+  overflow: hidden;
+  transition: background-color 0.12s, border-color 0.12s;
+}
+
+button.day:hover {
+  background: var(--accent);
+}
+
+button.day:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgb(161 161 170 / 0.4);
+}
+
+button.day[data-weekend] .day-number {
+  color: var(--muted-foreground);
+}
+
+button.day[data-status='worked'] {
+  background: #ecfdf5;
+  border-color: #6ee7b7;
+}
+
+button.day[data-status='worked']:hover {
+  background: #d1fae5;
+}
+
+button.day[data-status='worked'] .day-number {
+  color: #047857;
+}
+
+button.day[data-status='not-worked'] {
+  background: #fef2f2;
+  border-color: #fca5a5;
+}
+
+button.day[data-status='not-worked']:hover {
+  background: #fee2e2;
+}
+
+button.day[data-status='not-worked'] .day-number {
+  color: #b91c1c;
+}
+
+.day-top {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem;
+}
+
+.day-number {
+  font-weight: 500;
+  line-height: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.day-extra {
+  padding: 0 0.375rem;
+  border-radius: 9999px;
+  background: #ede9fe;
+  color: #6d28d9;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1rem;
+  white-space: nowrap;
+}
+
+.day-holiday {
+  max-width: 100%;
+  overflow: hidden;
+  color: #2563eb;
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+@media (min-width: 1024px) {
+  button.day {
+    aspect-ratio: auto;
+    height: 4.5rem;
+  }
+}
+
+/* Em telas pequenas o texto não cabe na célula: feriado e horas extras viram pontos. */
+@media (max-width: 639px) {
+  button.day {
+    padding: 0.25rem 0.375rem;
+  }
+
+  .day-extra,
+  .day-holiday {
+    width: 0.375rem;
+    height: 0.375rem;
+    padding: 0;
+    border-radius: 9999px;
+    font-size: 0;
+  }
+
+  .day-extra {
+    background: #8b5cf6;
+  }
+
+  .day-holiday {
+    background: #3b82f6;
+  }
+}
+
+/* Lista de resultados da página de PDF */
+.result-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  font-size: 0.875rem;
+}
+
+.result-row + .result-row {
+  border-top: 1px solid var(--border);
+}
+
+.result-list:empty::before {
+  content: 'Nenhum arquivo processado.';
+  display: block;
+  padding: 0.75rem 0;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+
+.total-footer:has(> p:empty) {
   display: none;
 }
